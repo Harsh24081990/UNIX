@@ -1,0 +1,138 @@
+[hdf58-ss-juniper@gbl17105 encrypt]$ gpg --gen-key
+gpg (GnuPG) 2.0.14; Copyright (C) 2009 Free Software Foundation, Inc.
+This is free software: you are free to change and redistribute it.
+There is NO WARRANTY, to the extent permitted by law.
+
+Please select what kind of key you want:
+   (1) RSA and RSA (default)
+   (2) DSA and Elgamal
+   (3) DSA (sign only)
+   (4) RSA (sign only)
+Your selection? 1
+RSA keys may be between 1024 and 4096 bits long.
+What keysize do you want? (2048) 4096
+Requested keysize is 4096 bits
+Please specify how long the key should be valid.
+         0 = key does not expire
+      <n>  = key expires in n days
+      <n>w = key expires in n weeks
+      <n>m = key expires in n months
+      <n>y = key expires in n years
+Key is valid for? (0) 0
+Key does not expire at all
+Is this correct? (y/N) y
+
+GnuPG needs to construct a user ID to identify your key.
+
+Real name: dnb
+Name must be at least 5 characters long
+Real name: dnbpub
+Email address: PietropintoK@DNB.com
+Comment:
+You selected this USER-ID:
+    "dnbpub <PietropintoK@DNB.com>"
+
+Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
+You need a Passphrase to protect your secret key.
+
+can't connect to `/home/hdf58-ss-juniper/.gnupg/S.gpg-agent': No such file or directory
+We need to generate a lot of random bytes. It is a good idea to perform
+some other action (type on the keyboard, move the mouse, utilize the
+disks) during the prime generation; this gives the random number
+generator a better chance to gain enough entropy.
+sadfzx
+
+
+skWe need to generate a lot of random bytes. It is a good idea to perform
+some other action (type on the keyboard, move the mouse, utilize the
+disks) during the prime generation; this gives the random number
+generator a better chance to gain enough entropy.
+gpg: key 8E9AFF51 marked as ultimately trusted
+public and secret key created and signed.
+
+gpg: checking the trustdb
+gpg: 3 marginal(s) needed, 1 complete(s) needed, PGP trust model
+gpg: depth: 0  valid:   2  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 2u
+pub   4096R/8E9AFF51 2021-04-26
+      Key fingerprint = CDDE 1053 B5B7 B1FF 1031  94BB C68C DDC3 8E9A FF51
+uid                  dnbpub <PietropintoK@DNB.com>
+sub   4096R/8AF6C2EE 2021-04-26
+
+[hdf58-ss-juniper@gbl17105 encrypt]$ gpg -k
+/home/hdf58-ss-juniper/.gnupg/pubring.gpg
+-----------------------------------------
+pub   2048R/E1ED6354 2021-03-10
+uid                  Dijesh <dijesh.nair@noexternalmail.hsbc.com>
+sub   2048R/6B4193DA 2021-03-10
+
+pub   4096R/8E9AFF51 2021-04-26
+uid                  dnbpub <PietropintoK@DNB.com>
+sub   4096R/8AF6C2EE 2021-04-26
+
+[hdf58-ss-juniper@gbl17105 encrypt]$ gpg --output public_key_dnb.asc --cipher-algo AES256 --digest-algo SHA512 --armor --export "dnbpub <PietropintoK@DNB.com>"
+File `public_key_dnb.asc' exists. Overwrite? (y/N) y
+[hdf58-ss-juniper@gbl17105 encrypt]$ cat public_key_dnb.asc
+-----BEGIN PGP PUBLIC KEY BLOCK-----
+Version: GnuPG v2.0.14 (GNU/Linux)
+
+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
+=/doi
+-----END PGP PUBLIC KEY BLOCK-----
+
+[hdf58-ss-juniper@gbl17105 encrypt]$ gpg --output private_key_dnb.asc --cipher-algo AES256 --digest-algo SHA512 --armor --export-secret-key "dnbpub <PietropintoK@DNB.com>"
+
+
+
+
+-------------------------------------
+List keys
+gpg --list-keys
+
+Delete keys
+gpg --delete-secret-and-public-key "wfmpgp"
+-------------------------------------
