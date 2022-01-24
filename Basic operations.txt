@@ -33,13 +33,11 @@ else
 echo failure
 fi
 ==========================================
-
 --if var is null
 if [[ (-z ${var}) ]];then <statements> else <statements> fi
 --if var is not null
 if [[ (-n ${var}) ]];then <statements> else <statements> fi
 ==========================================
-
 --AND OR Condition usages 
 if [[ ${OPTIONAL_FLAG} == "Y" ]] && [[ (${sftpError^^} == *NOT*FOUND*) && (${sftpError} == *Can*t*ls*) ]] ; then
 	echo "asldkfjskdlfj"
@@ -79,59 +77,6 @@ gunzip syntax
 gunzip -c <file_tobe_unzipped> > <target_filename>
 gunzip -c abc.txt.gz > /directory/path/abc.txt
 ====================================================================================
-
-
-################### SFTP/SSH connectivity in UNIX ###############################
-Concept of connectivity :- 
-============================
-Source server's (from where we are running ssh or sftp command) public key should be placed in Target server.
-Target server's private key should be placed in Source server.
-==========================================================================
-sshpass -p <password> sftp user@host
-sshpass -p mjzOhly4awqdif sftp hdf68-ss-juniper@hkl20126506.hc.cloud.hk.hsbc
-==========================================================================
-ssh public-private key setup
-key location ---> $home
-cd /home/hdf58-ss-juniper/.ssh
-==========================================================================
-command to check if a user exists in unix :-
-id -u <User_name>
-List all the users available in unix :-
-cat /etc/passwd | cut -d: -f1
-=========================================================================
-sftp -v -oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256 -oCiphers=aes256-ctr,aes128-ctr,arcfour256,arcfour128,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc -oMACs=hmac-sha2-256 hdf68-sftp-jnprhkdev@hkl20126506.hc.cloud.hk.hsbc
-==========================================================================
-
-################ PGP ENCRYPTION #########################
-After generation the PGP Keys......
---List PGP keys :-
-List keys
-gpg --list-keys
-==========================================
---Delete keys
-gpg --delete-secret-and-public-key "wfmpgp"
-==========================================
---Export Keys (Export keys in a .asc file)
-gpg --output wfmkey.asc --cipher-algo AES256 --digest-algo SHA512 --armor --export-secret-key "wfmkey <harsh.shrivastava@noexternalmail.hsbc.com>"
-==========================================
---Import key from .asc file in other server
-gpg --import key.asc 
-gpg --import wfmkey.asc 
-==========================================
---Encryption using PGP :-
-gpg --batch --always-trust --output ${OUTPUT_FOLDER}/${NEW_FILENAME}.gpg --recipient ${CRYPT_USER_ID} --encrypt ${filename} 2>&1
-
-gpg --batch --always-trust --output /home/hdf68-ss-juniper/upload/Juniper_External/Other_advisors-current_02.zip.gpg --recipient wfmkey --encrypt Other_advisors-current_02.zip
-
-gpg --batch --always-trust --output /home/hdf68-ss-juniper/upload/Juniper_External/Other_advisors-current_20211007_1.txt.gpg --recipient user --encrypt Other_advisors-current_20211007_1.txt
-
-gpg -u "user" -e Other_advisors-current.txt
-==========================================
---Decrypt pgp encrypted file :-
-gpg --decrypt Encryttion_test_verint_20210114.gpg > Encryttion_test_verint_20210114
-====================================================================================
-
-
 
 ############## SEARCH in UNIX ########################
 ### Search a file with file name.
