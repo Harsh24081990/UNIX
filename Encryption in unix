@@ -1,0 +1,28 @@
+################ PGP ENCRYPTION #########################
+After generation the PGP Keys......
+--List PGP keys :-
+List keys
+gpg --list-keys
+==========================================
+--Delete keys
+gpg --delete-secret-and-public-key "wfmpgp"
+==========================================
+--Export Keys (Export keys in a .asc file)
+gpg --output wfmkey.asc --cipher-algo AES256 --digest-algo SHA512 --armor --export-secret-key "wfmkey <harsh.shrivastava@noexternalmail.hsbc.com>"
+==========================================
+--Import key from .asc file in other server
+gpg --import key.asc 
+gpg --import wfmkey.asc 
+==========================================
+--Encryption using PGP :-
+gpg --batch --always-trust --output ${OUTPUT_FOLDER}/${NEW_FILENAME}.gpg --recipient ${CRYPT_USER_ID} --encrypt ${filename} 2>&1
+
+gpg --batch --always-trust --output /home/hdf68-ss-juniper/upload/Juniper_External/Other_advisors-current_02.zip.gpg --recipient wfmkey --encrypt Other_advisors-current_02.zip
+
+gpg --batch --always-trust --output /home/hdf68-ss-juniper/upload/Juniper_External/Other_advisors-current_20211007_1.txt.gpg --recipient user --encrypt Other_advisors-current_20211007_1.txt
+
+gpg -u "user" -e Other_advisors-current.txt
+==========================================
+--Decrypt pgp encrypted file :-
+gpg --decrypt Encryttion_test_verint_20210114.gpg > Encryttion_test_verint_20210114
+====================================================================================
