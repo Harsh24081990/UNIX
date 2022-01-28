@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+####################################################################################
+# Command       : sh config.sh                                					   #
+# Description   : Config file for the main script             					   #
+# Author        : Dijesh Nair                                 					   #
+# Version       : 1.0 ( 09-Mar-2021 ) - Initial version       					   #
+####################################################################################
+
+# shellcheck disable=SC2034  # Unused variables left for readability
+
+#set -vx
+MAIN_USER=`whoami`
+PG_USER=juniper_extd_user; export PG_USER
+PG_DB=xplatform; export PG_DB
+PG_HOST1=HTSE-PUKH0072-FE-WG.systems.uk.hsbc; export PG_HOST1
+PG_HOST2=HTSE-PUKH0072-FE-SY.systems.uk.hsbc; export PG_HOST2
+PG_PORT=25011; export PG_PORT
+PGPASSFILE=/home/${MAIN_USER}/.pgpass; export PGPASSFILE
+SCHEMA_ORDER=externalx,juniperx,adminx; export SCHEMA_ORDER
+MAC_LIST=hmac-sha2-256,hmac-sha2-512,hmac-sha1,hmac-md5,hmac-sha1-96,hmac-md5-96
+CIPHER_LIST=aes128-ctr,aes192-ctr,aes256-ctr,aes128-cbc,aes192-cbc,aes256-cbc,3des-cbc,blowfish-cbc
