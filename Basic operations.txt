@@ -90,6 +90,8 @@ find / 2>&1 -name "*ommon*function*"  -exec ls -lrt {} \; | grep -v 'Permission 
 grep -ril compression /opt/juniper/ApplicationCode/scheduler/scripts
 [ serach for all the files that contains "compression" word in it. Recursive, caseInsensitive, Listing}
 find . -type f -exec grep -ril 'compression' {} \;
+### Look for all files containing cacheRoot text on Linux:
+grep -R cacheRoot /home/vivek/
 ====================================================================================
 
 
