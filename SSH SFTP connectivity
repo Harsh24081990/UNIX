@@ -6,6 +6,30 @@ Target server's private key should be placed in Source server.
 ==========================================================================
 sshpass -p <password> sftp user@host
 sshpass -p mjzOhly4awqdif sftp hdf68-ss-juniper@hkl20126506.hc.cloud.hk.hsbc
+=========================================================================
+sftp -v -oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256 -oCiphers=aes256-ctr,aes128-ctr,arcfour256,arcfour128,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc -oMACs=hmac-sha2-256 hdf68-sftp-jnprhkdev@hkl20126506.hc.cloud.hk.hsbc
+==========================================================================
+sftp remote_username@server_ip_or_hostname
+sftp -P custom_port remote_username@server_ip_or_hostname
+Available commands:
+bye                ---                Quit sftp
+cd path          ---               Change remote directory to 'path'
+!command     ---                Execute 'command' in local shell
+!                     ----                Escape to local shell
+-------------------------------------------------------------------------
+cd lpwd ---- Local host present working directory
+--------------------------------------------------------------------
+To download a single file from the remote server, use the get command:
+sftp> get filename.zip
+---------------------------------------------
+If you want to save the downloaded file with a different name, specify the new name as the second argument:
+sftp> get filename.zip local_filename.zip
+--------------------------------------------
+If a file transfer fails or is interrupted, you can resume it using the reget command
+sftp>  reget filename.zip
+--------------------------------------------------
+To upload a file from the local machine to the remote SFTP server, use the put command:
+sftp>  put filename.zip
 ==========================================================================
 ssh public-private key setup
 key location ---> $home
@@ -15,6 +39,14 @@ command to check if a user exists in unix :-
 id -u <User_name>
 List all the users available in unix :-
 cat /etc/passwd | cut -d: -f1
-=========================================================================
-sftp -v -oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256 -oCiphers=aes256-ctr,aes128-ctr,arcfour256,arcfour128,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc -oMACs=hmac-sha2-256 hdf68-sftp-jnprhkdev@hkl20126506.hc.cloud.hk.hsbc
-==========================================================================
+======================================================================================================
+
+### (TCL is used for running command in intractive mode)
+The syntax of a Tcl (EXPECT utility of unix) if statement is
+if { $apsta == 1 } {
+    set result ":)"
+} else {
+    set result ":("
+}
+which must be on one line. Braces allow continuation across lines and their placement is mandatory:
+===============================================================
