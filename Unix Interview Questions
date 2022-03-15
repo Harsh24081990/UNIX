@@ -1,0 +1,27 @@
+###################################### UNIX #######################################################
+There are four core types of Shells, namely:
+Bourne Shell (sh)
+C Shell (csh)
+Korn Shell (ksh)
+Bourne Again Shell (bash)
+===============================
+ tput is an alternative for echo command. The tput command allows you to control how the output will be displayed on the screen.
+===============================
+ uptime command to know how long a system has been running.
+ ===============================
+ 
+ ===============================
+ 
+ ===============================
+ 
+ ===============================
+ 
+ ===============================
+ 
+ ===============================
+ 
+ ===============================
+ 
+ ===============================
+ 
+ ===============================
