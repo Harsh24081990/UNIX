@@ -1,27 +1,396 @@
-###################################### UNIX #######################################################
+###################################### UNIX ###################################
+ Linux Kernel?
+The Linux Kernel is a low-level systems software whose main role is to manage hardware resources for the user. 
+It is also used to provide an interface for user-level interaction.
+==============================================================
 There are four core types of Shells, namely:
 Bourne Shell (sh)
 C Shell (csh)
 Korn Shell (ksh)
 Bourne Again Shell (bash)
-===============================
+==============================================================
+ change permissions under Linux?
+ u (user), g (group), o (others),   a (all - user, group, others) 
+ r (read), w (write) and x (execute)
+ Ex:-
+ chmod go+rw FILE1.TXT
+ chmod a+r myfile (The a stands for "all", the + for "add", and the r for "read".)
+ chmod a-w+x myfile (remove write permission and add execute for all users)
+ ------------------------------------------
+ Absolute form :- 
+Read (r) --->	4 (2^2)  
+Write (w)	---> 2 (2^1)
+Execute (x)	---> 1 (2^0)
+The three numbers are specified in the order: user (or owner), group, and other.
+Ex :-
+chmod 751 myfile
+This is to grant read, write, and execute permissions to yourself (4+2+1=7), read and execute permissions to users in your group (4+0+1=5), 
+and only execute permission to others (0+0+1=1)
+ ==============================================================
  tput is an alternative for echo command. The tput command allows you to control how the output will be displayed on the screen.
-===============================
+==============================================================
  uptime command to know how long a system has been running.
- ===============================
- 
- ===============================
- 
- ===============================
- 
- ===============================
- 
- ===============================
- 
- ===============================
- 
- ===============================
- 
- ===============================
- 
- ===============================
+==============================================================
+     following three commands to check the disk usage:
+df – It is used to check the free disk space.
+du – It is used to check the directory wise disk usage.
+dfspace – It checks the free disk space in megabytes (MB).
+==============================================================
+  Question -- differentiate between single quotes and double quotes?
+  the single quotes will literally (same to same) echo what you have between them, 
+  while the double quotes will evaluate variables between them and output the value of the variable.
+  Ex :-
+  a=10
+  echo '$a' ---> $a
+  echo "$a" ---> 10
+   echo '"$a"' ---> "$a"
+   echo "'$a'" ---> '10'
+---------------------------
+  array=(10) #an array with a single element at index 0
+echo "${array[0]}"  ----> 10
+echo '${array[0]}'  ----> ${array[0]}
+==============================================================
+ How will you find the 99th line of a file using only tail and head command?
+tail +99 file1|head -1
+==============================================================
+ Print the 10th line without using tail and head command.
+ sed –n '10p' file1
+==============================================================
+ What is the difference between $$ and $!?
+$$ gives the process id of the currently executing process 
+$! Shows the process id of the process that recently went into the background.
+==============================================================
+ What are zombie processes?
+ These are the processes which have died but whose exit status is still not picked by the parent process. 
+ These processes even if not functional still have its process id entry in the process table.
+==============================================================
+ I want to monitor a continuously updating log file, what command can be used to most efficiently achieve this?
+We can use tail –f filename. This will cause only the default last 10 lines to be displayed on std o/p which continuously shows the updating part of the file.
+==============================================================
+I have 2 files and I want to print the records which are common to both.
+We can use “comm” command as follows:
+comm -12 file1 file2
+12 will suppress the content which are unique to 1st and 2nd file respectively.
+==============================================================
+Write a script to print the first 10 elements of Fibonacci series.
+#!/bin/sh
+a=1
+b=1
+echo $a
+echo $b
+for I in 1 2 3 4 5 6 7 8
+do
+c=a
+b=$a
+b=$(($a+$c))
+echo $b
+done
+==============================================================
+How will you connect to a database server from Linux?
+We can use isql utility that comes with open client driver as follows:
+isql –S serverName –U username –P password
+==============================================================
+What are the 3 standard streams in Linux?
+0 – Standard Input
+1 – Standard Output
+2 – Standard Error
+==============================================================
+How to set an array in Linux?
+In bash:
+A=(element1 element2 element3 …. elementn)
+in ksh:
+Set –A arrayname= (element1 element2 ….. element)
+==============================================================
+ $? ---> gives the exit status of the last command that was executed.
+==============================================================
+How do we delete all blank lines in a file?
+sed  '^ [(backslash)011(backslash)040]*$/d' file1
+--where (backslash)011 is an octal equivalent of space and
+(backslash)040 is an octal equivalent of the tab
+==============================================================
+How will I insert a line “ABCDEF” at every 100th line of a file?
+sed ‘100i\ABCDEF’ file1
+==============================================================
+find all the files modified in less than 2 days
+find . –mtime -2
+find all the files modified in less than 2 days and print the record count of each.
+find . –mtime -2 –exec wc –l {} \;
+==============================================================
+default rwx permission to all users on every file
+umask 777
+==============================================================
+find the process name from its process id?
+“ps –p ProcessId”
+==============================================================
+send a mail with a compressed file as an attachment?
+zip file1.zip file1|mailx –s “subject” Recipients email id
+Email content
+EOF
+==============================================================
+What is a swap space?
+--Swap space is a certain amount of space used by Linux to temporarily hold some programs that are running concurrently. 
+This happens when RAM does not have enough memory to hold all programs that are executing.
+------------------------------------------------------------
+What is a typical size for a swap partition under a Linux system?
+--The preferred size for a swap partition is twice the amount of physical memory available on the system. 
+If this is not possible, then the minimum size should be the same as the amount of memory installed.
+==============================================================
+difference between the –v and –x option s to set?
+The –v option echoes each command before arguments and variables have been substituted for; 
+the –x option echoes the commands after substitution has taken place.
+==============================================================
+What is inode?
+
+An inode is an entry created on a section of the disk set aside for a file system. The inode contains nearly all the information about a file. 
+It includes the location on the disk where the file starts, the size of the file, 
+when the file was last used when the file was last changed, what the various read, 
+write and execute permissions are, who owns the file, and other information.
+==============================================================
+most commonly used network commands in UNIX
+telnet – used for remote login
+ping – an echo request for testing connectivity
+su – user switching command
+ftp – file transfer protocol used for copying files
+finger – information gathering command
+==============================================================
+Differentiate cmp command from diff command.
+The cmp command is used mainly to compare two files byte by byte, after which the first encountered mismatch is shown. 
+On the other hand, the diff command is used to indicate the changes that is to be made in order to make the two files identical to each other.
+==============================================================
+What is the use of the tee command?
+The tee command does two things: one is to get data from the standard input and send it to standard output; 
+the second is that it redirects a copy of that input data into a file that was specified.
+==============================================================
+Differentiate cat command from more command.
+When using the cat command to display file contents, large data that does not fit on the screen would scroll off without pausing, therefore making it difficult to view. 
+On the other hand, using the more command is more appropriate in such cases because it will display file contents one screen page at a time.
+==============================================================
+Write a command that will output the sorted contents of a file named IN.TXT and place the output in another file named OUT.TXT, 
+while at the same time excluding duplicate entries.
+Answer:
+sort IN.TXT | uniq > OUT.TXT
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
+==============================================================
+
