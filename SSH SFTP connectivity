@@ -31,6 +31,14 @@ sftp>  reget filename.zip
 To upload a file from the local machine to the remote SFTP server, use the put command:
 sftp>  put filename.zip
 ==========================================================================
+### Run date command in sftp mode :-
+!date
+!`echo date`
+!`echo date +%y%m%d`
+### list all the files which have current date in filename :-
+!ls -lrt `date +%y%m%d`*_RR_Metrics_HSBC.zip
+==========================================================================
+==========================================================================
 ssh public-private key setup
 key location ---> $home
 cd /home/hdf58-ss-juniper/.ssh
