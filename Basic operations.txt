@@ -1,4 +1,9 @@
 ###################################### UNIX Command ################################################
+-- To get the verbose output details in a unix log add
+#set -vx
+at the begining on script
+==========================================
+harsh.shri24081990@gmail.com
 date +%Y%m%d
 --Find positon of a word in a string
 echo 'production_data12' | awk '{print match($0, "data")}'
