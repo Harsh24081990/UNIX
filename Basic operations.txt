@@ -100,29 +100,16 @@ grep -R cacheRoot /home/vivek/
 ====================================================================================
 
 
-################## GCP #####################################################
-Authenticate service account using JSON key
-gcloud auth activate-service-account wfm-egress-transfer@hsbc-9553155-ihubglobal-dev.iam.gserviceaccount.com --key-file=wfm.json
-gcloud auth activate-service-account wfm-egress-transfer@hsbc-9553155-ihubglobal-dev.iam.gserviceaccount.com --key-file=wfm.json
-gsutil ls gs://hsbc-9553155-ihubglobal-dev-variant-out-eu2/
-/data/juniper/sftp/hdf58-sftp-wfm-uk/upload/ 
-====================================================================================
-
-
-
-############################################################################
-Build Automation Tools to implement CICD
-Jenkins, Ansible
-====================================================================================
-
-
-
-
-
-
-############################################################################
-
-
+####################### Space check in unix #########################################
+### df -Ph ----> Shows all the file systems mounted on each disk partition.
+Filesystem                   Size  Used 	Avail 	Use% 	Mounted on
+------------------------------------------------------------------------
+devtmpfs                     16G     0       	16G   	0% 	/dev
+tmpfs                        16G     0   	16G   	0% 	/dev/shm
+tmpfs                        16G     1.6G   	15G  	11% 	/run
+/dev/mapper/vg00-lv_home     1014M   1014M   	40K 	100% 	/home
+-------------------------------------------------------------------------
+du -Ph | sort -hr | head ---> to see most utilized file system.
 ====================================================================================
 
 
