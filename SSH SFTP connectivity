@@ -3,7 +3,9 @@
 sshpass -p <password> sftp user@host
 sshpass -p mjzOhly4awqdif sftp hdf68-ss-juniper@hkl20126506.hc.cloud.hk.hsbc
 =========================================================================
-sftp -v -oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256 -oCiphers=aes256-ctr,aes128-ctr,arcfour256,arcfour128,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc -oMACs=hmac-sha2-256 hdf68-sftp-jnprhkdev@hkl20126506.hc.cloud.hk.hsbc
+sftp -v -oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256 
+-oCiphers=aes256-ctr,aes128-ctr,arcfour256,arcfour128,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc 
+-oMACs=hmac-sha2-256 hdf68-sftp-jnprhkdev@hkl20126506.hc.cloud.hk.hsbc
 ==========================================================================
 sftp remote_username@server_ip_or_hostname
 sftp -P custom_port remote_username@server_ip_or_hostname
@@ -92,5 +94,14 @@ sftp -v -oIdentityFile=$DIR_RSA_FILE/$RSA_FILE_NAME -oPort=${SFTP_PORT} $SFTP_US
 --------------------------------------
 For running more than one sftp command together use -b option
 sftp -v -b sftp_commands.txt -oIdentityFile=$DIR_RSA_FILE/$RSA_FILE_NAME -oPort=${SFTP_PORT} $SFTP_USER@$SFTP_HOST
+---------------------------------------------------------------------------------------------------------------------------
+##### What is known_host file ?????
+The ssh known_hosts file is a file that stores the public key of all of the servers that you have connected using ssh.
+This file is used to verify the identity of servers in the future. Ssh can automatically add keys to this file, but they can be added manually as well.
+Understanding SSH known_hosts
+In SSH, public key cryptography is used for authenticating computers and users. Host keys authenticate hosts. 
+Authorized keys and identity keys authenticate users. In OpenSSH, the collection of known host keys is stored in /etc/ssh/known_hosts and in .ssh/known_hosts 
+in each user’s home directory.
+when connecting to a host for the first time, ssh usually adds the remote host’s public key to the user’s known_hosts file.
 ==============================================================================================================================
 
