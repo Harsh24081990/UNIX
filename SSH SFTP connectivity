@@ -1,8 +1,4 @@
 ################### SFTP/SSH connectivity in UNIX ###############################
-Concept of connectivity :- 
-============================
-Source server's (from where we are running ssh or sftp command) public key should be placed in Target server.
-Target server's private key should be placed in Source server.
 ==========================================================================
 sshpass -p <password> sftp user@host
 sshpass -p mjzOhly4awqdif sftp hdf68-ss-juniper@hkl20126506.hc.cloud.hk.hsbc
@@ -12,10 +8,10 @@ sftp -v -oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521
 sftp remote_username@server_ip_or_hostname
 sftp -P custom_port remote_username@server_ip_or_hostname
 Available commands:
-bye                ---                Quit sftp
-cd path          ---               Change remote directory to 'path'
-!command     ---                Execute 'command' in local shell
-!                     ----                Escape to local shell
+bye             ---                Quit sftp
+cd path         ---               Change remote directory to 'path'
+!command        ---                Execute 'command' in local shell
+!              ----                Escape to local shell
 -------------------------------------------------------------------------
 cd lpwd ---- Local host present working directory
 --------------------------------------------------------------------
@@ -58,3 +54,37 @@ if { $apsta == 1 } {
 }
 which must be on one line. Braces allow continuation across lines and their placement is mandatory:
 ===============================================================
+
+
+
+########################### SSH Kyes setup steps ##############################
+##Steps to setup ssh keys between 2 servers to enable password less SFTP connection :-
+mkdir -p $HOME/.ssh
+chmod 0700 $HOME/.ssh
+1) Create the key pair
+command ----> ssh-keygen -t rsa
+    --Enter the file name in which we want to generate the key.
+    --Enter nothing in the passphrase asked : Enter passphrase (empty for no passphrase):
+ Optional syntax for advance users:-
+ $ ssh-keygen -t rsa -b 4096 -f ~/.ssh/vps-cloud.web-server.key -C "My web-server key"
+ Where,
+-t rsa : Specifies the type of key to create. The possible values are “rsa1” for protocol version 1 and “dsa”, “ecdsa”, “ed25519”, or “rsa” for protocol version 2.
+-b 4096 : Specifies the number of bits in the key to create. syntax specifies the 4096 of bits in the RSA key (default 2048)
+-f ~/.ssh/vps-cloud.web-server.key : Specifies the filename of the key file.
+-C "My web-server key" : Set a new comment.
+You can also save the key pair to a custom location with the -f switch.
+ssh-keygen -f ~/my-key
+
+2) Install the public key in remote server
+Use scp or ssh-copy-id command to copy your public key file (e.g., $HOME/.ssh/id_rsa.pub) to your account on the remote server/host
+Command ----> ssh-copy-id -i $HOME/.ssh/id_rsa.pub target_user@target_host_server_name
+or  scp $HOME/.ssh/id_rsa.pub user@server1.cyberciti.biz:~/.ssh/authorized_keys
+or we can directly login to the target server and copy the public kye to authorized_kyes file in the home dir of target user.
+
+3) Test it
+Try connecting to target server with below command:-
+ssh -i <$home/.ssh/your private key> user@your-target-ip-address
+Or copy a text file called foo.txt:
+scp foo.txt user@server1.cyberciti.biz:/tmp/
+==============================================================================================================================
+
