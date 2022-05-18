@@ -83,8 +83,11 @@ or we can directly login to the target server and copy the public kye to authori
 
 3) Test it
 Try connecting to target server with below command:-
-ssh -i <$home/.ssh/your private key> user@your-target-ip-address
+ssh -i your_private_key user@your-target-ip-address
 Or copy a text file called foo.txt:
 scp foo.txt user@server1.cyberciti.biz:/tmp/
+--------------------------------------
+set the RSA files permission to chmod 600 to use sftp commands.
+sftp -v -oIdentityFile=$DIR_RSA_FILE/$RSA_FILE_NAME -oPort=${SFTP_PORT} $SFTP_USER@$SFTP_HOST
 ==============================================================================================================================
 
