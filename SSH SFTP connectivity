@@ -89,5 +89,8 @@ scp foo.txt user@server1.cyberciti.biz:/tmp/
 --------------------------------------
 set the RSA files permission to chmod 600 to use sftp commands.
 sftp -v -oIdentityFile=$DIR_RSA_FILE/$RSA_FILE_NAME -oPort=${SFTP_PORT} $SFTP_USER@$SFTP_HOST
+--------------------------------------
+For running more than one sftp command together use -b option
+sftp -v -b sftp_commands.txt -oIdentityFile=$DIR_RSA_FILE/$RSA_FILE_NAME -oPort=${SFTP_PORT} $SFTP_USER@$SFTP_HOST
 ==============================================================================================================================
 
