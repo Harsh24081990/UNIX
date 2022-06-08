@@ -93,8 +93,10 @@ find / 2>&1 -name "*ommon*function*"  -exec ls -lrt {} \; | grep -v 'Permission 
 ==========================================
 ### Search a file with known file content.
 grep -ril compression /opt/juniper/ApplicationCode/scheduler/scripts
-[ serach for all the files that contains "compression" word in it. Recursive, caseInsensitive, Listing}
+[serach for all the files that contains "compression" word in it. Recursive, caseInsensitive, Listing]
 find . -type f -exec grep -ril 'compression' {} \;
+[serach for all the files that contains "PGPASSFILE" word in it. Recursive, caseInsensitive, Listing and ignore permission denied messages.]
+find / 2>&1 -type f -exec grep -ril 'PGPASSFILE' {} \; | grep -v 'Permission denied' >&2
 ### Look for all files containing cacheRoot text on Linux:
 grep -R cacheRoot /home/vivek/
 ====================================================================================
