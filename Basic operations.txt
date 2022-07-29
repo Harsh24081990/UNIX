@@ -60,27 +60,26 @@ esac
 ====================================================================================
 
 ############################### File compression ###############################
+### COMPRESSION
+-- zip syntax
 for file in `ls`; do 
 zip /opt/juniper/ApplicationCode/scheduler/scripts/external_data/scripts/HARSH/COMPRESSION/COMPRESSED_DATA/cmpressed.zip $file 
 done
 ==========================================
-zip syntax
 zip <target_zip_filename> <file_tobe_zipped>
-zip test.txt.zip test.txt
-zip /zip/target/path/test.txt.zip test.txt
 ==========================================
-unzip syntax
+-- gzip syntax
+gzip -c <file_tobe_zipped> > <target_zip_filename>
+==========================================
+### DE-COMPRESSION
+--unzip syntax
 unzip <zipped_file_name>
 unzip <zipped_file_name> -d /target_dir/path
-unzip test.txt.zip -d /opt/juniper/ApplicationCode/scheduler/scripts/external_data/scripts/HARSH
 ==========================================
-gzip syntax
-gzip -c <file_tobe_zipped> > <target_zip_filename>
-gzip -c abc.txt > /zip/target/path/abc.txt.gz
-
-gunzip syntax
+--gunzip syntax
 gunzip -c <file_tobe_unzipped> > <target_filename>
-gunzip -c abc.txt.gz > /directory/path/abc.txt
+gunzip <file_tobe_unzipped> 
+gzip -d <File_name>
 ====================================================================================
 
 ############## SEARCH in UNIX ########################
