@@ -17,6 +17,10 @@ production_org12
 --create sample files and insert data quickly :-
 touch file-{1..5}.txt
 for i in *; do echo -e "Filecontentabczdjflskdfx" > $i; done
+--- Replace // with / in any string
+tgt_path=manish//harsh/sampat
+echo $tgt_path | sed "s/\/\//\\//g"
+output --> manish/harsh/sampat
 ==========================================
 --we can write multiple commands in loop separated by ; 
 for FILE in *; do echo -e "$FILE\nLoops Rule\!" > $FILE; cat $FILE; done
