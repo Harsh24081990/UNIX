@@ -63,6 +63,37 @@ case "$fruit" in
 esac
 ====================================================================================
 
+
+============SHELL CHECK DIRECTIVES===================================================
+ShellCheck directives :- allow you to control how shellcheck works, and take the form of comments in files.
+# shellcheck disable=SC2059
+A range of errors can also be specified, handy when disabling things for the entire file.
+#!/bin/bash
+# shellcheck disable=SC1000-SC9999
+-------------------------
+# shellcheck disable=SC2034  # Unused variables left for readability
+# shellcheck source=src/lib.sh
+# shellcheck disable=SC2046
+# shellcheck source=src/util.sh
+-------------------------
+If you don't care that ShellCheck is unable to account for the file, specify 
+# shellcheck source=/dev/null
+-------------------------
+# shellcheck disable=SC1234 # this is intentional
+statement_where_warning_should_be_disabled
+====================================================================================
+
+=========Calculation==================================================================
+let command --> The let command is used to evaluate arithmetic expressions on shell variables
+let "myvar =2" "myvar1=1" "myvar2=myvar1+myvar"; echo $myvar2
+===========Counting================================================================
+wc -l file_name --> number of line in file
+cat file_name | wc -l
+wc -c file_name --> Number of characters (bytes) in file name.
+cat file_name | wc -c
+====================================================================================
+
+
 ############################### File compression ###############################
 ### COMPRESSION
 -- zip syntax
