@@ -93,6 +93,16 @@ wc -c file_name --> Number of characters (bytes) in file name.
 cat file_name | wc -c
 ====================================================================================
 
+==========================ECHO===================================================
+echo -e ---> allow use of escape charecter (backslash)
+$echo "abc\n def \nghi" 
+abc\n def \nghi
+$echo -e "abc\n def \nghi"
+abc
+def 
+ghi
+--The -E option disables the interpretation of the escape characters. This is the default
+
 
 ############################### File compression ###############################
 ### COMPRESSION
