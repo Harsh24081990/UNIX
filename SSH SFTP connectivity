@@ -1,11 +1,7 @@
 ################### SFTP/SSH connectivity in UNIX ###############################
 ==========================================================================
 sshpass -p <password> sftp user@host
-sshpass -p mjzOhly4awqdif sftp hdf68-ss-juniper@hkl20126506.hc.cloud.hk.hsbc
 =========================================================================
-sftp -v -oKexAlgorithms=ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256 
--oCiphers=aes256-ctr,aes128-ctr,arcfour256,arcfour128,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc 
--oMACs=hmac-sha2-256 hdf68-sftp-jnprhkdev@hkl20126506.hc.cloud.hk.hsbc
 ==========================================================================
 sftp remote_username@server_ip_or_hostname
 sftp -P custom_port remote_username@server_ip_or_hostname
