@@ -1,4 +1,4 @@
-[hdf58-ss-juniper@gbl17105 encrypt]$ gpg --gen-key
+[encrypt]$ gpg --gen-key
 gpg (GnuPG) 2.0.14; Copyright (C) 2009 Free Software Foundation, Inc.
 This is free software: you are free to change and redistribute it.
 There is NO WARRANTY, to the extent permitted by law.
@@ -24,18 +24,18 @@ Is this correct? (y/N) y
 
 GnuPG needs to construct a user ID to identify your key.
 
-Real name: dnb
+Real name: 
 Name must be at least 5 characters long
-Real name: dnbpub
-Email address: PietropintoK@DNB.com
+Real name: dbpub
+Email address: abcd.com
 Comment:
 You selected this USER-ID:
-    "dnbpub <PietropintoK@DNB.com>"
+    "pub <abcd.com>"
 
 Change (N)ame, (C)omment, (E)mail or (O)kay/(Q)uit? O
 You need a Passphrase to protect your secret key.
 
-can't connect to `/home/hdf58-ss-juniper/.gnupg/S.gpg-agent': No such file or directory
+can't connect to `/home/.gnupg/S.gpg-agent': No such file or directory
 We need to generate a lot of random bytes. It is a good idea to perform
 some other action (type on the keyboard, move the mouse, utilize the
 disks) during the prime generation; this gives the random number
@@ -55,23 +55,23 @@ gpg: 3 marginal(s) needed, 1 complete(s) needed, PGP trust model
 gpg: depth: 0  valid:   2  signed:   0  trust: 0-, 0q, 0n, 0m, 0f, 2u
 pub   4096R/8E9AFF51 2021-04-26
       Key fingerprint = CDDE 1053 B5B7 B1FF 1031  94BB C68C DDC3 8E9A FF51
-uid                  dnbpub <PietropintoK@DNB.com>
+uid                  dpub <abcd.com>
 sub   4096R/8AF6C2EE 2021-04-26
 
-[hdf58-ss-juniper@gbl17105 encrypt]$ gpg -k
-/home/hdf58-ss-juniper/.gnupg/pubring.gpg
+[encrypt]$ gpg -k
+/home//.gnupg/pubring.gpg
 -----------------------------------------
 pub   2048R/E1ED6354 2021-03-10
-uid                  Dijesh <dijesh.nair@noexternalmail.hsbc.com>
+uid                  Dijesh <dijesh.com>
 sub   2048R/6B4193DA 2021-03-10
 
 pub   4096R/8E9AFF51 2021-04-26
-uid                  dnbpub <PietropintoK@DNB.com>
+uid                  dnbpub <abcd.com>
 sub   4096R/8AF6C2EE 2021-04-26
 
-[hdf58-ss-juniper@gbl17105 encrypt]$ gpg --output public_key_dnb.asc --cipher-algo AES256 --digest-algo SHA512 --armor --export "dnbpub <PietropintoK@DNB.com>"
-File `public_key_dnb.asc' exists. Overwrite? (y/N) y
-[hdf58-ss-juniper@gbl17105 encrypt]$ cat public_key_dnb.asc
+[$ gpg --output public_key_dnb.asc --cipher-algo AES256 --digest-algo SHA512 --armor --export "dbpub <abcd.com>"
+File `public_key.asc' exists. Overwrite? (y/N) y
+[encrypt]$ cat public_key_dnb.asc
 -----BEGIN PGP PUBLIC KEY BLOCK-----
 Version: GnuPG v2.0.14 (GNU/Linux)
 
@@ -124,7 +124,7 @@ GxdgMnOIAEypHG+ScAj6wm9RkwigVS4ZGxlJnZ/y0Od+z5o5+M2spTp6TNiE+UzB
 =/doi
 -----END PGP PUBLIC KEY BLOCK-----
 
-[hdf58-ss-juniper@gbl17105 encrypt]$ gpg --output private_key_dnb.asc --cipher-algo AES256 --digest-algo SHA512 --armor --export-secret-key "dnbpub <PietropintoK@DNB.com>"
+$ gpg --output private_key.asc --cipher-algo AES256 --digest-algo SHA512 --armor --export-secret-key "dnbpub <PietropintoK@DNB.com>"
 
 
 
@@ -134,5 +134,5 @@ List keys
 gpg --list-keys
 
 Delete keys
-gpg --delete-secret-and-public-key "wfmpgp"
+gpg --delete-secret-key "pgp"
 -------------------------------------
