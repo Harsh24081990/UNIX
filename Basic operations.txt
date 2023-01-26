@@ -101,8 +101,10 @@ $echo -e "abc\n def \nghi"
 abc
 def 
 ghi
---The -E option disables the interpretation of the escape characters. This is the default
-
+------------------------------------------------------------
+-n ---> do not append a newline
+-e ---> enable interpretation of the following backslash escapes
+-E ---> explicitly suppress interpretation of backslash escapes. The -E option disables the interpretation of the escape characters. This is the default.
 
 ############################### File compression ###############################
 ### COMPRESSION
@@ -156,6 +158,27 @@ tmpfs                        16G     1.6G   	15G  	11% 	/run
 /dev/mapper/vg00-lv_home     1014M   1014M   	40K 	100% 	/home
 -------------------------------------------------------------------------
 du -Ph | sort -hr | head ---> to see most utilized file system.
+====================================================================================
+
+
+
+####################### FILE NAME WITH SPACES #########################################
+### using spaced file names in FOR loop :-
+#!/usr/bin/env ksh
+#changing the $IFS value !!!
+OLDIFS=$IFS
+IFS=$(echo -en "\n\b")
+file_name=`ls *`
+#for list in "a a" "bb" "cc"
+for list in "$file_name"
+do ls -l $list
+done
+#restore the $IFS value !!!
+IFS=$OLDIFS
+------------------------------------------------------------------------
+The IFS is an acronym for Internal Field Separator. For loop uses $IFS variable to determine what the field separators are. By default $IFS is set to the space character. 
+------------------------------------------------------------------------
+https://www.cyberciti.biz/tips/handling-filenames-with-spaces-in-bash.html ----> Ref link.
 ====================================================================================
 
 
