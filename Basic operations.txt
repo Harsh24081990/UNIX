@@ -183,6 +183,16 @@ https://www.cyberciti.biz/tips/handling-filenames-with-spaces-in-bash.html ---->
 
 
 
+####################### HEAD/TAIL #########################################
+tail -1 --> print the 1 line from last
+head -1 ---> print the 1 line from start
+tail -n +1 ---> print all the lines starting from first line
+tail -n +2 ---> print all the lines starting from second line
+====================================================================================
+
+
+
+
 
 
 
